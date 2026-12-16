@@ -364,6 +364,12 @@ let incremental =
       check_s ~size:3 ~msg:"string straddling 3 chunks"
         (string "thisthat") ["thi"; "st"; "hat"] "thisthat";
     end
+  ; "buffer of one byte", `Quick, begin fun () ->
+      check_s ~size:1 ~msg:"string straddling 2 chunks"
+        (string "thisthat") ["this"; "that"] "thisthat";
+      check_s ~size:1 ~msg:"string on each side of 2 chunks"
+        (string "this" *> commit *> string "that") ["this"; "that"] "that";
+    end
   ; "across chunk boundary with commit", `Quick, begin fun () ->
       check_s ~size:4 ~msg:"string on each side of 2 chunks"
         (string "this" *> commit *> string "that") ["this"; "that"] "that";

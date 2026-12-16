@@ -26,7 +26,8 @@ let grow t to_copy =
   let new_len = ref old_len in
   let space = writable_space t in
   while space + !new_len - old_len < to_copy do
-    new_len := (3 * !new_len) / 2
+    (* At least one byte more: 3 * 1 / 2 is 1. *)
+    new_len := max (!new_len + 1) ((3 * !new_len) / 2)
   done;
   let new_buf = Bigstringaf.create !new_len in
   Bigstringaf.unsafe_blit t.buf ~src_off:t.off new_buf ~dst_off:0 ~len:t.len;
